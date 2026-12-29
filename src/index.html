@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="prism">
+<head>
+<meta charset="utf-8">
+<title>Pipeline</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Pipeline launcher. Write or press a project type to say what you want to make, get a researched plan, then have it create the project folder, start Claude Code in a terminal on the same screen, and show live progress. Projects with screens get three designs to choose from. Installs as a desktop app. Dense dark control panel with italic serif headings and five styles. Covers websites, apps, dashboards, games, video, graphics, documents, research, automations and personal goals.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access","notifications"]}</script>
+<!-- build:css -->
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the question</a>
+<header class="bar">
+  <p class="name"><svg class="logo" viewBox="6 4 50 56" aria-hidden="true"><path d="M14 58V18a8 8 0 0 1 8-8h14a14 14 0 0 1 0 28h-1" fill="none" stroke="var(--accent)" stroke-width="11"/><rect x="23" y="31" width="14" height="14" rx="2" fill="var(--cyber-green)"/></svg>Pipeline</p>
+  <label class="styles" for="style-pick">Style <select id="style-pick"><option value="prism">Prism</option><option value="crimson">Crimson</option><option value="cobalt">Cobalt</option><option value="phosphor">Phosphor</option><option value="ghost">Ghost</option></select></label>
+  <button type="button" class="link" id="link"><i aria-hidden="true"></i><span>Checking</span></button>
+  <span id="shelf-key"></span>
+</header>
+<nav class="pipe" id="pipe" aria-label="Your pipeline"></nav>
+<main id="stage" tabindex="-1"></main>
+<p class="says" id="says" role="status"></p>
+<!-- build:js -->
+</body>
+</html>

@@ -1,0 +1,1380 @@
+{
+ "version": "2026-12-26",
+ "rules": [
+  {
+   "id": "say-exactly-what-you-want",
+   "rule": "Say exactly what you want back: the result, the form it should take, how long or detailed it should be, and any limits.",
+   "why": "The AI guesses whatever you leave out. Gemini 3 gives short answers unless you ask for more, and in one test GPT-4o did worse when the line about the form of the answer was removed.",
+   "spot": "A one-line request says nothing about form, length, level of detail or limits.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Claude responds well to clear, explicit instructions"
+    },
+    {
+     "url": "https://aistudio.google.com/docs/prompting-strategies",
+     "title": "Prompt design strategies",
+     "date": "undated",
+     "quote": "State your goal clearly and concisely."
+    },
+    {
+     "url": "https://aistudio.google.com/docs/prompting-strategies",
+     "title": "Prompt design strategies",
+     "date": "undated",
+     "quote": "you must explicitly request it in your instructions"
+    },
+    {
+     "url": "https://gail.wharton.upenn.edu/research-and-insights/tech-report-prompt-engineering-is-complicated-and-contingent/",
+     "title": "Prompt Engineering is Complicated and Contingent",
+     "date": "2025-03-04",
+     "quote": "Removing formatting instructions led to performance drops"
+    }
+   ]
+  },
+  {
+   "id": "full-request-up-front",
+   "rule": "Put the goal and every requirement in your first message. If a chat has gone off track, start a new one with everything gathered in one place.",
+   "why": "In simulated chats with 15 AI models, giving the requirements bit by bit lowered results by 39% on average over six kinds of task.",
+   "spot": "A short opener clearly leaves the details for later, or message after message patches earlier wrong answers.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2505.06120",
+     "title": "LLMs Get Lost In Multi-Turn Conversation",
+     "date": "2025-05-09",
+     "quote": "average drop of 39% across six generation tasks"
+    }
+   ]
+  },
+  {
+   "id": "say-how-to-check",
+   "rule": "Say how to tell that the work is done: name a test, a build, a screenshot to compare or another check the AI can run, and ask to see the result.",
+   "why": "Without a check the AI stops when the work merely looks finished, and you end up testing it yourself. OpenAI says this for work that runs without supervision, and Google says it for Gemini Carbon.",
+   "spot": "\"Fix the bug\" or \"make it better\" comes with no test, example of success or finish line.",
+   "jobs": [
+    "coding",
+    "agent",
+    "data",
+    "research"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code",
+     "date": "undated",
+     "quote": "Give Claude something it can run that comes back pass or fail"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/latest-model",
+     "title": "Using GPT-6.3",
+     "date": "undated",
+     "quote": "define how to verify the result"
+    },
+    {
+     "url": "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide",
+     "title": "Gemini Carbon: Developer Guide",
+     "date": "undated",
+     "quote": "give it a concrete signal to check"
+    }
+   ]
+  },
+  {
+   "id": "say-what-it-is-for",
+   "rule": "Say what the result is for and who will read it, and give the reason behind any instruction that matters.",
+   "why": "Knowing the purpose helps the AI choose the right length and detail, and a reason lets it handle cases your instruction did not name.",
+   "spot": "A request for an email, report or summary never says who it is for, or a bare \"never do X\" comes with no reason.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude",
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Providing context or motivation behind your instructions"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/latest-model",
+     "title": "Using GPT-6.3",
+     "date": "undated",
+     "quote": "include the intended audience and purpose with the request"
+    }
+   ]
+  },
+  {
+   "id": "coding-details",
+   "rule": "For code, name the file or the steps that show the problem, describe what goes wrong, say what fixed looks like, list any limits, and paste the exact error.",
+   "why": "The AI cannot get these facts from the code alone, and having them usually saves rounds of correction.",
+   "spot": "\"Fix the login bug\" gives no file, symptom, error text or finish line.",
+   "jobs": [
+    "coding",
+    "agent"
+   ],
+   "models": [
+    "claude",
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code",
+     "date": "undated",
+     "quote": "If you name the file, describe the symptom, and say what"
+    },
+    {
+     "url": "https://learn.chatgpt.com/docs/prompting",
+     "title": "Prompting (ChatGPT and Codex)",
+     "date": "undated",
+     "quote": "points to the relevant code or"
+    }
+   ]
+  },
+  {
+   "id": "give-what-it-cannot-know",
+   "rule": "Give the facts, files and links that could change the answer, and say what to take from each.",
+   "why": "The AI cannot know what you leave out, and material that has nothing to do with the task only gets in the way.",
+   "spot": "The request leans on a file, an error or an earlier decision that is neither attached nor described.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://learn.chatgpt.com/docs/prompting",
+     "title": "Prompting (ChatGPT and Codex)",
+     "date": "undated",
+     "quote": "Share the information that could change the result."
+    }
+   ]
+  },
+  {
+   "id": "result-not-steps",
+   "rule": "Describe the result you want and what good looks like. Leave out a step-by-step plan for how to think, and number the steps only when their order matters.",
+   "why": "OpenAI says its newest models find a good route once the goal is clear. Anthropic says Claude's own thinking often beats a hand-written plan.",
+   "spot": "A long \"first do A, then think about B\" script has no plain statement of the finished result.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude",
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://learn.chatgpt.com/docs/prompting",
+     "title": "Prompting (ChatGPT and Codex)",
+     "date": "undated",
+     "quote": "Start with the result, not a detailed list of steps."
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Prefer general instructions over prescriptive steps"
+    }
+   ]
+  },
+  {
+   "id": "concrete-not-vague",
+   "rule": "Swap loose words such as short, professional or friendly for something exact, like a number of sentences or the writing choices you want.",
+   "why": "Loose words can be read many ways, so the AI has to guess the target. Google says this about any limit, OpenAI about tone.",
+   "spot": "Words like brief, good, detailed or friendly stand alone with nothing that pins them down.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt",
+    "gemini"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies",
+     "title": "Overview of prompting strategies",
+     "date": "2026-12-21",
+     "quote": "Avoid using subjective or relative qualifiers"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "Describe the writing choices that define your product"
+    }
+   ]
+  },
+  {
+   "id": "say-what-to-do",
+   "rule": "Say what you want to see instead of listing what to avoid.",
+   "why": "Anthropic says this works especially well for the form of an answer. In one study of word counts, several \"avoid\" wordings were followed less often than the positive one, though others did just as well.",
+   "spot": "A list of \"don't\", \"avoid\" and \"never\" has no line saying what should be there instead.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Tell Claude what to do instead of what not to do"
+    },
+    {
+     "url": "https://arxiv.org/abs/2610.05278",
+     "title": "When Verifiable Counts Depend on Wording: Auditing Wording Robustness in Instruction Following",
+     "date": "2026-10-04",
+     "quote": "five avoidance and exclusion forms fall below the positive baseline"
+    }
+   ]
+  },
+  {
+   "id": "fewer-rules",
+   "rule": "Keep only the requirements that matter, say each one once, and put the most important first.",
+   "why": "Given 500 simple rules at once, the best AI models in a 2025 test followed 68%, and they leaned toward the earlier ones. In OpenAI's own coding tests, shorter standing instructions scored roughly 10 to 15% higher.",
+   "spot": "The same rule appears twice, some lines could go without changing the answer, or the key rule sits near the bottom of a long list.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2507.11538",
+     "title": "How Many Instructions Can LLMs Follow at Once?",
+     "date": "2025-07-15",
+     "quote": "best frontier models only achieve 68% accuracy at the max density"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "Removing repeated instructions and examples and simplifying tool descriptions"
+    }
+   ]
+  },
+  {
+   "id": "only-needed-material",
+   "rule": "Paste only the material the task needs. If it has to be long, ask the AI to quote the parts that matter before it answers.",
+   "why": "In one study of five AI models, results fell by about 14 to 85% as the input grew, and quoting the evidence first won back up to 4%. A later study of small models blames lookalike text, not length.",
+   "spot": "Whole files, logs or threads are pasted for a narrow question, above all with old versions of the same facts.",
+   "jobs": [
+    "research",
+    "data",
+    "coding",
+    "agent"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2510.05381",
+     "title": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval",
+     "date": "2025-10-06",
+     "quote": "the sheer length of the input alone can hurt LLM performance"
+    },
+    {
+     "url": "https://arxiv.org/abs/2611.04169",
+     "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+     "date": "2026-11-03",
+     "quote": "neutral filler costs nothing"
+    }
+   ]
+  },
+  {
+   "id": "separate-parts",
+   "rule": "Mark which part is your request and which part is pasted material, using headings or simple tags.",
+   "why": "It keeps the AI from reading pasted text as instructions. OpenAI's page on this was written for its older o-series models.",
+   "spot": "A pasted email, log or document runs straight into the request with nothing to show where it starts or ends.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude",
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "XML tags help Claude parse complex prompts unambiguously"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+     "title": "Reasoning best practices (written for o-series models)",
+     "date": "undated",
+     "quote": "Use delimiters like Markdown, XML tags, and section titles"
+    }
+   ]
+  },
+  {
+   "id": "long-material-first",
+   "rule": "With long pasted material, put the material first and your question at the end.",
+   "why": "Anthropic reports up to 30% better answers this way in its own tests, mostly with several long documents. Google gives the same advice without a number.",
+   "spot": "The question sits above pages of pasted text and is not repeated below it.",
+   "jobs": [
+    "research",
+    "data",
+    "writing",
+    "coding",
+    "chat"
+   ],
+   "models": [
+    "claude",
+    "gemini"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Place your long documents and inputs near the top of your prompt"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Queries at the end can improve response quality by up to 30 percent"
+    },
+    {
+     "url": "https://aistudio.google.com/docs/prompting-strategies",
+     "title": "Prompt design strategies",
+     "date": "undated",
+     "quote": "supply all the context first. Place your specific instructions or questions"
+    }
+   ]
+  },
+  {
+   "id": "show-examples",
+   "rule": "Show a few short, varied examples of what you want, all in the same format and clearly marked as examples.",
+   "why": "Examples are one of the surest ways to set form and tone. Anthropic suggests three to five. Google says to always include some, but warns that with too many the AI sticks to them too closely.",
+   "spot": "A particular style or layout is wanted but only described, or there is a single example the AI may copy too closely.",
+   "jobs": [
+    "writing",
+    "chat",
+    "data",
+    "coding"
+   ],
+   "models": [
+    "claude",
+    "gemini"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "Include 3–5 examples for best results"
+    },
+    {
+     "url": "https://aistudio.google.com/docs/prompting-strategies",
+     "title": "Prompt design strategies",
+     "date": "undated",
+     "quote": "We recommend to always include few-shot examples in your prompts."
+    }
+   ]
+  },
+  {
+   "id": "examples-only-if-needed",
+   "rule": "Try without examples first. Add a few only when the answer needs a complicated form, and make them match your instructions closely.",
+   "why": "OpenAI says its thinking models often do well without examples. The page was written for its o-series models.",
+   "spot": "Several examples are pasted for a simple request, or an example goes against the written instructions.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+     "title": "Reasoning best practices (written for o-series models)",
+     "date": "undated",
+     "quote": "try to write prompts without examples first"
+    }
+   ]
+  },
+  {
+   "id": "ask-before-starting",
+   "rule": "When key facts are missing or you have not decided everything, tell the AI to ask you questions before it starts.",
+   "why": "In a coding test, Claude Sonnet 4.5 solved 70% of vague tasks when told to ask first and 55% when it could not ask. The same line made Kimi K2.6 do worse, so it does not help every AI. Google says this for long runs with Gemini Carbon.",
+   "spot": "A large request leaves behavior, limits or the finish line open and never invites questions.",
+   "jobs": [
+    "coding",
+    "agent",
+    "writing",
+    "research"
+   ],
+   "models": [
+    "claude",
+    "gemini"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2603.26233",
+     "title": "Ask or Assume? Uncertainty-Aware Clarification-Seeking in Coding Agents",
+     "date": "2026-03-27 (v3 2026-09-07)",
+     "quote": "current models can be turned into proactive collaborators"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code",
+     "date": "undated",
+     "quote": "Interview me until you could write the spec"
+    },
+    {
+     "url": "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide",
+     "title": "Gemini Carbon: Developer Guide",
+     "date": "undated",
+     "quote": "Share your goal and ask Carbon to surface clarifying questions"
+    }
+   ]
+  },
+  {
+   "id": "assume-and-finish",
+   "rule": "For a long task, name the decisions that need you, and tell the AI to make sensible guesses on the rest, say what it guessed, and finish.",
+   "why": "When something is unclear, GPT-6.2 Astra may otherwise suggest a next step and wait for you.",
+   "spot": "A long task has no word on what to do when a detail is missing or one part is stuck.",
+   "jobs": [
+    "agent",
+    "coding"
+   ],
+   "models": [
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra",
+     "title": "Using GPT-6.2",
+     "date": "undated",
+     "quote": "give it room to make reasonable assumptions and keep working"
+    }
+   ]
+  },
+  {
+   "id": "name-the-approvals",
+   "rule": "For work the AI carries out on its own, name the exact actions that need your yes first, such as sending, buying or deleting, and let routine steps go ahead.",
+   "why": "Broad caution holds back harmless work. In Anthropic's tests, a rule that listed outside messages made Claude Fable 5.2 hold back about half of its routine requests to coworkers. OpenAI says this for GPT-5.6 and Google for Gemini Carbon.",
+   "spot": "A task that can send, delete, buy or publish says nothing about permission, or asks for approval on everything.",
+   "jobs": [
+    "agent",
+    "coding"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+     "title": "Prompting Claude Fable 5.2",
+     "date": "undated",
+     "quote": "be specific about the actions you want double-checked"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "Require confirmation for external writes, destructive actions, purchases"
+    },
+    {
+     "url": "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide",
+     "title": "Gemini Carbon: Developer Guide",
+     "date": "undated",
+     "quote": "pausing for your confirmation before taking irreversible steps"
+    }
+   ]
+  },
+  {
+   "id": "do-or-suggest",
+   "rule": "Say plainly whether the AI should make the change or only suggest it.",
+   "why": "Claude follows your wording closely, so \"can you suggest some changes\" may bring back ideas when you wanted the work done.",
+   "spot": "\"Can you suggest\" or \"could you look at\" is used when you want the work done, or the other way round.",
+   "jobs": [
+    "coding",
+    "agent",
+    "writing"
+   ],
+   "models": [
+    "claude"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "title": "Prompting best practices",
+     "date": "undated",
+     "quote": "For Claude to take action, be more explicit"
+    }
+   ]
+  },
+  {
+   "id": "how-far-to-go",
+   "rule": "If you want more than the bare minimum, say how far to go and name the extras, such as unusual cases, error messages or follow-up work.",
+   "why": "Claude tends to build the smallest thing that meets the request, because it cannot see how much you hoped for.",
+   "spot": "\"Build me a page\" names no features, states or level of polish.",
+   "jobs": [
+    "coding",
+    "agent",
+    "writing",
+    "image"
+   ],
+   "models": [
+    "claude"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code",
+     "date": "undated",
+     "quote": "Claude tends to read a request conservatively and build the smallest thing"
+    }
+   ]
+  },
+  {
+   "id": "protect-the-rest",
+   "rule": "When you want a small edit, say what must stay as it is and ask for the smallest change that does the job.",
+   "why": "It keeps the AI from reworking parts you were happy with. Anthropic says this for Claude Sonnet 5.6, where it helped more on office work than on code. OpenAI says it for edits, rewrites, summaries and drafts for customers.",
+   "spot": "\"Improve this\" or \"fix this\" sets no limit on facts, length, voice or how much may change.",
+   "jobs": [
+    "writing",
+    "coding",
+    "agent"
+   ],
+   "models": [
+    "claude",
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+     "title": "Prompting Claude Sonnet 5.6",
+     "date": "undated",
+     "quote": "Make the smallest change that fully does what the user asked."
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "tell the model what to preserve"
+    }
+   ]
+  },
+  {
+   "id": "no-clashes",
+   "rule": "Check that no two instructions pull against each other.",
+   "why": "Newer GPT models follow instructions closely, so a clash can do more harm than a missing detail.",
+   "spot": "Pairs such as \"keep it brief\" and \"explain everything\", or \"ask first\" and \"never stop to ask\", appear together.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "conflicting rules can create more instability than missing detail"
+    }
+   ]
+  },
+  {
+   "id": "neutral-question",
+   "rule": "Ask an open, neutral question instead of stating the answer you hope for.",
+   "why": "In tests with GPT-4o, GPT-5 and Claude Sonnet 4.5, the AI tried to please people far more when they made a statement than when they asked a question, and more again when they sounded sure.",
+   "spot": "\"I'm sure X is right, confirm\" or \"I think the answer is B\" gives away the hoped-for answer.",
+   "jobs": [
+    "chat",
+    "research",
+    "writing",
+    "coding"
+   ],
+   "models": [
+    "claude",
+    "gpt"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2602.23971",
+     "title": "Ask don't tell: Reducing sycophancy in large language models",
+     "date": "2026-02-27 (v4 2026-07-29)",
+     "quote": "sycophancy is substantially higher in response to non-questions compared to questions"
+    }
+   ]
+  },
+  {
+   "id": "sources-and-gaps",
+   "rule": "For facts and research, say which claims need a source, and tell the AI to point out gaps instead of guessing.",
+   "why": "It keeps missing evidence from turning into made-up or overconfident answers.",
+   "spot": "A research question asks for conclusions with no word on sources, guesses or what is not known.",
+   "jobs": [
+    "research",
+    "data",
+    "writing"
+   ],
+   "models": [
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "narrow the answer or report missing evidence instead of guessing"
+    }
+   ]
+  },
+  {
+   "id": "calm-wording",
+   "rule": "Write instructions in calm, plain words, without capital letters or repeated warnings for stress.",
+   "why": "Current Claude models follow a plain line, and piled-on stress mostly makes them overdo it.",
+   "spot": "IMPORTANT, CRITICAL, MUST or NEVER appears in capitals, or the same warning is given twice.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code",
+     "date": "undated",
+     "quote": "piling on emphasis mostly makes Claude over-apply the rule"
+    }
+   ]
+  },
+  {
+   "id": "hard-words-for-hard-limits",
+   "rule": "Keep always, never and must for true hard limits. For judgment calls, say when to do what.",
+   "why": "Blanket words force the same behavior in cases where the AI should weigh the situation.",
+   "spot": "Many absolute words are used for matters such as when to search, when to ask or when to keep going.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+     "title": "Prompting guidance for GPT-5.6 Sol",
+     "date": "undated",
+     "quote": "Use ALWAYS, NEVER, must, and only for true invariants"
+    }
+   ]
+  },
+  {
+   "id": "no-pressure",
+   "rule": "Leave out threats, promised tips, flattery and pleading, and do not count on being polite or rude to get a better answer.",
+   "why": "Google says pressure no longer helps and often makes results worse. Tests on GPT and Gemini models found no real gain from threats or tips, and only small, mixed effects from tone.",
+   "spot": "\"I will tip you\", \"this is critical for my job\", \"or else\", or lines of praise or insults are there to raise effort.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt",
+    "gemini"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies",
+     "title": "Overview of prompting strategies",
+     "date": "2026-12-21",
+     "quote": "Remove language outside of the core task"
+    },
+    {
+     "url": "https://gail.wharton.upenn.edu/research-and-insights/techreport-threaten-or-tip/",
+     "title": "I'll pay you or I'll kill you - but will you care?",
+     "date": "2025-08-01",
+     "quote": "Threatening or tipping AI models has no meaningful effect on performance"
+    },
+    {
+     "url": "https://arxiv.org/abs/2512.12812",
+     "title": "Does Tone Change the Answer? Evaluating Prompt Politeness Effects on Modern LLMs",
+     "date": "2025-12-14 (v2 2026-03-27)",
+     "quote": "modern LLMs are broadly robust to tonal variation in typical mixed-domain use"
+    }
+   ]
+  },
+  {
+   "id": "no-step-by-step",
+   "rule": "Leave out \"think step by step\" when the AI already thinks before it answers.",
+   "why": "In tests, such models gained only a few points or got worse, and took 20 to 80% longer. The line can still help models that do not think first.",
+   "spot": "\"Think step by step\" or \"walk through your reasoning\" is added as a booster.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt",
+    "gemini"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/",
+     "title": "The Decreasing Value of Chain of Thought in Prompting",
+     "date": "2025-06-08",
+     "quote": "reasoning models gain only marginal benefits despite substantial time costs"
+    },
+    {
+     "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+     "title": "Reasoning best practices (written for o-series models)",
+     "date": "undated",
+     "quote": "may not enhance performance (and can sometimes hinder it)"
+    },
+    {
+     "url": "https://aistudio.google.com/docs/prompting-strategies",
+     "title": "Prompt design strategies",
+     "date": "undated",
+     "quote": "it's generally not necessary to have the model outline"
+    }
+   ]
+  },
+  {
+   "id": "no-written-out-thinking",
+   "rule": "Do not ask Claude to write its inner thinking into the answer. Ask for a short explanation or a summary of what it did.",
+   "why": "Current Claude models can refuse a request to write out their thinking.",
+   "spot": "\"Show your chain of thought\", \"write your reasoning in <thinking> tags\" or \"think out loud before you answer\" is in the prompt.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+     "title": "Prompting Claude Sonnet 5.6",
+     "date": "undated",
+     "quote": "Remove instructions that ask the model to write its reasoning in the response"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories",
+     "title": "Refusal categories",
+     "date": "undated",
+     "quote": "A short explanation or the evidence behind the result"
+    }
+   ]
+  },
+  {
+   "id": "no-expert-line",
+   "rule": "When you want correct facts, spend your words on the task, not on a line like \"You are a world-class expert\".",
+   "why": "Across six GPT and Gemini models, expert roles gave no reliable gain in accuracy. The test did not cover tone or style.",
+   "spot": "The prompt opens with \"You are a world-class expert\" and says little else about the task.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "gpt",
+    "gemini"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://gail.wharton.upenn.edu/research-and-insights/playing-pretend-expert-personas/",
+     "title": "Playing Pretend: Expert Personas Don't Improve Factual Accuracy",
+     "date": "2025-12-07",
+     "quote": "These results suggest practitioners should focus on task-specific instructions"
+    }
+   ]
+  },
+  {
+   "id": "cut-asides",
+   "rule": "Take out trivia, side remarks and hints that have nothing to do with the question.",
+   "why": "In a test on math problems, three unrelated lines picked to mislead, taken together, roughly tripled the wrong answers of DeepSeek R1. Everyday asides will likely do much less harm.",
+   "spot": "Some sentences could be deleted without changing what is asked.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2503.01781",
+     "title": "Cats Confuse Reasoning LLM: Query Agnostic Adversarial Triggers for Reasoning Models",
+     "date": "2025-03-03 (v2 2025-07-21)",
+     "quote": "short, irrelevant text that, when appended to math problems, systematically mislead models"
+    }
+   ]
+  },
+  {
+   "id": "think-then-format",
+   "rule": "For a hard problem, let the AI answer freely first, then ask for the strict format, such as JSON.",
+   "why": "In tests, asking for a strict format caused most of the lost accuracy in open models, the kind people can run themselves. Most recent closed models showed little or no loss.",
+   "spot": "A hard problem demands only JSON or only the final answer, with no room to work it out.",
+   "jobs": [
+    "data",
+    "coding",
+    "research",
+    "writing"
+   ],
+   "models": [
+    "any"
+   ],
+   "kind": "measured",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2604.03616",
+     "title": "The Format Tax",
+     "date": "2026-04-04",
+     "quote": "format-requesting instructions alone cause most of the accuracy loss"
+    }
+   ]
+  },
+  {
+   "id": "image-full-scene",
+   "rule": "For Google's Nano Banana, describe the picture as one full scene in sentences: subject, action, place, layout, and style or light. Say what is there, and keep \"no\" for simple exclusions such as \"no logos\".",
+   "why": "Google says to write a scene instead of keywords, and that more detail gives you more control over the picture.",
+   "spot": "A list of keywords, a bare noun or a string of \"no X, no Y\" stands in for a description.",
+   "jobs": [
+    "image"
+   ],
+   "models": [
+    "image-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+     "title": "The ultimate Nano Banana 3 prompting guide",
+     "date": "2026-12-08",
+     "quote": "Write a narrative scene, not keywords"
+    },
+    {
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+     "title": "The ultimate Nano Banana 3 prompting guide",
+     "date": "2026-12-08",
+     "quote": "Favor positive framing"
+    },
+    {
+     "url": "https://aistudio.google.com/docs/image-generation",
+     "title": "Nano Banana image generation",
+     "date": "undated",
+     "quote": "describe the intended scene positively"
+    },
+    {
+     "url": "https://deepmind.google/models/nano-banana/prompt-guide/",
+     "title": "How to create effective image prompts with Nano Banana",
+     "date": "undated",
+     "quote": "Use detailed prompts to take more control over the images you generate."
+    }
+   ]
+  },
+  {
+   "id": "change-one-keep-rest",
+   "rule": "When editing a picture or clip, ask for one clear change and say what must stay the same. Keep a video edit request short.",
+   "why": "It stops the edit from spreading to parts you liked. Google says this for Nano Banana pictures and Gemini Omni Flash video, where a long edit request can change things by accident.",
+   "spot": "An edit names only the change with no \"keep everything else the same\", or describes the whole clip again to change one item.",
+   "jobs": [
+    "image",
+    "video"
+   ],
+   "models": [
+    "image-model",
+    "video-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+     "title": "The ultimate Nano Banana 3 prompting guide",
+     "date": "2026-12-08",
+     "quote": "Name what must stay identical"
+    },
+    {
+     "url": "https://aistudio.google.com/docs/omni",
+     "title": "Generate and edit videos with Gemini Omni Flash",
+     "date": "undated",
+     "quote": "Simple prompts work best for video editing."
+    }
+   ]
+  },
+  {
+   "id": "image-exact-words",
+   "rule": "For words inside a picture made with Google's Nano Banana, put the exact words in quotation marks and describe the lettering.",
+   "why": "It helps the words come out right, and it keeps the AI from filling the space with made-up text.",
+   "spot": "\"Add a title about our sale\" gives no exact wording and no lettering style.",
+   "jobs": [
+    "image"
+   ],
+   "models": [
+    "image-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://deepmind.google/models/nano-banana/prompt-guide/",
+     "title": "How to create effective image prompts with Nano Banana",
+     "date": "undated",
+     "quote": "Enclose your desired words in quotes"
+    },
+    {
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+     "title": "The ultimate Nano Banana 3 prompting guide",
+     "date": "2026-12-08",
+     "quote": "leaving small text unspecified invites filler copy"
+    }
+   ]
+  },
+  {
+   "id": "video-one-shot",
+   "rule": "If you want one unbroken shot from Gemini Omni Flash, say so: a single continuous shot, no scene cuts.",
+   "why": "Omni Flash makes a video with a few different shots unless you tell it not to.",
+   "spot": "A scene that is one single moment says nothing about shots or cuts.",
+   "jobs": [
+    "video"
+   ],
+   "models": [
+    "video-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://aistudio.google.com/docs/omni",
+     "title": "Generate and edit videos with Gemini Omni Flash",
+     "date": "undated",
+     "quote": "If you need the output video to contain a single scene"
+    }
+   ]
+  },
+  {
+   "id": "video-sound",
+   "rule": "For Gemini Omni Flash, say what should be heard: music, effects, speech or nothing. Write anything you do not want as a plain \"no\" line.",
+   "why": "Otherwise the AI picks its own soundtrack.",
+   "spot": "A video prompt describes only what is seen.",
+   "jobs": [
+    "video"
+   ],
+   "models": [
+    "video-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://aistudio.google.com/docs/omni",
+     "title": "Generate and edit videos with Gemini Omni Flash",
+     "date": "undated",
+     "quote": "use your prompt to describe the type of audio you want"
+    }
+   ]
+  },
+  {
+   "id": "video-timing",
+   "rule": "When order or pace matters in Gemini Omni Flash, give times in plain words or as ranges like [0-5s].",
+   "why": "Omni Flash follows timing cues for events, cuts and rhythm.",
+   "spot": "Several actions in a row are listed with no timing.",
+   "jobs": [
+    "video"
+   ],
+   "models": [
+    "video-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://aistudio.google.com/docs/omni",
+     "title": "Generate and edit videos with Gemini Omni Flash",
+     "date": "undated",
+     "quote": "You can also use a timecode syntax"
+    }
+   ]
+  },
+  {
+   "id": "video-natural-language-refs",
+   "rule": "For Gemini Omni 1.2 Flash, keep base clips to 3-15 seconds (3-10 seconds for start-and-end frames or extensions up to 30 seconds total), and refer to uploaded images or clips in plain words by upload order instead of bracket or angle tags.",
+   "why": "Omni 1.2 Flash binds up to 6 reference images (or 3 reference clips for 3-10s and 1 for 11-15s) from plain wording and upload order. Older tags such as <FIRST_FRAME> and <IMAGE_REF_0> are deprecated.",
+   "spot": "A video prompt uses <FIRST_FRAME>, <LAST_FRAME>, <IMAGE_REF_0> or [# Sources] tags, or asks for an 11-15s two-frame transition or extension.",
+   "jobs": [
+    "video"
+   ],
+   "models": [
+    "video-model"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://aistudio.google.com/docs/omni",
+     "title": "Generate and edit videos with Gemini Omni Flash",
+     "date": "undated",
+     "quote": "do not use deprecated <FIRST_FRAME>, <LAST_FRAME>, <IMAGE_REF_N>"
+    }
+   ]
+  },
+  {
+   "id": "antigravity-gemini-4-routing",
+   "rule": "In Google Antigravity, match Gemini 4 models to the job: Orchestrator (Neon) to pair Neon planning with Helium execution, Gemini Neon for hard architecture or debugging, Gemini Carbon for long coding or blind reviews, Gemini Helium for fast subagents, and Gemini Hydrogen for heavy UI or 3D builds.",
+   "why": "Sending every subagent to Neon wastes quota, while light models miss deep bugs. Personal plans carry Neon, Carbon, Helium (no -4- in its CLI ID), and Hydrogen; Argon and 3.8 Flash are Enterprise-only and fail without retry on CLI 1.6.3+.",
+   "spot": "An Antigravity or Gemini 4 prompt puts every subagent on Neon or asks for Enterprise-only Argon or 3.8 Flash.",
+   "jobs": [
+    "coding",
+    "agent"
+   ],
+   "models": [
+    "gemini"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://antigravity.google/docs/models",
+     "title": "Models",
+     "date": "2026-12-18",
+     "quote": ""
+    },
+    {
+     "url": "https://antigravity.google/docs/subagents",
+     "title": "Subagents",
+     "date": "undated",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "id": "claude-model",
+   "rule": "Pick the Claude model by the work: Opus 5.6 for most hard work; Sonnet 5.6 for clear, well-scoped work such as a bug fix, data analysis or a text; Haiku 5.5 for quick, simple or bulk work; Fable 5.2 only for the hardest, such as jobs that run for hours.",
+   "why": "Fable uses up a plan's limits faster than the other Claude models. Anthropic starts most work with Opus 5.6, and moves to Fable 5.2 when Opus at its highest effort still falls short on hard reasoning or very long work.",
+   "spot": "A simple job goes to the strongest model, or a long and hard one goes to a light model.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "title": "Choosing the right model",
+     "date": "undated",
+     "quote": "Most workloads start with Claude Opus 5.6."
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "title": "Choosing the right model",
+     "date": "undated",
+     "quote": "still fall short on demanding reasoning or long-horizon agentic work, move to"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+     "title": "Claude Fable models on your plan",
+     "date": "undated",
+     "quote": "use them faster than other Claude models"
+    }
+   ]
+  },
+  {
+   "id": "claude-effort",
+   "rule": "Set Claude's effort by the work: medium to start; low for quick, simple jobs; high when mistakes are likely or costly, and as the start for Fable 5.2; xhigh only for the longest coding and agent work; max almost never.",
+   "why": "More effort means more thinking, a longer wait and more usage. Above high the gain is uneven, and max often gives only a little more than xhigh.",
+   "spot": "The effort is left at one level for every job, or set to max to be safe.",
+   "jobs": [
+    "any"
+   ],
+   "models": [
+    "claude"
+   ],
+   "kind": "official",
+   "checked": true,
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+     "title": "Effort",
+     "date": "undated",
+     "quote": "Start with `medium`, the default."
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+     "title": "Effort",
+     "date": "undated",
+     "quote": "Most of the gain in capability is already present at `high`, and above it, gains are uneven and depend on the task."
+    },
+    {
+     "url": "https://code.claude.com/docs/en/model-config",
+     "title": "Model configuration",
+     "date": "undated",
+     "quote": "Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase"
+    }
+   ]
+  }
+ ],
+ "outdated": [
+  {
+   "old": "Add \"think step by step\" to every prompt.",
+   "now": "Leave it out for AI that thinks before it answers. The gain is tiny, it can hurt, and answers take 20 to 80% longer. For heavy problems, Google says a plain \"think very hard\" can help Gemini.",
+   "models": "OpenAI o-series (o3-mini and o4-mini tested), Gemini 3 and 4 series, Gemini Flash 2.5",
+   "url": "https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/",
+   "quote": "Modern AI models show diminishing returns from Chain-of-Thought prompting"
+  },
+  {
+   "old": "Start with \"You are a world-class expert\" to get more accurate answers.",
+   "now": "Expert roles did not reliably improve accuracy. Use the words to describe the task.",
+   "models": "GPT and Gemini (six models tested)",
+   "url": "https://gail.wharton.upenn.edu/research-and-insights/playing-pretend-expert-personas/",
+   "quote": "Expert AI personas don't improve factual accuracy"
+  },
+  {
+   "old": "Offer a tip, threaten or flatter the AI to make it try harder.",
+   "now": "Leave it out. Tests found no real overall effect, and Google says it often makes results worse.",
+   "models": "GPT and Gemini",
+   "url": "https://gail.wharton.upenn.edu/research-and-insights/techreport-threaten-or-tip/",
+   "quote": "Threatening or tipping AI models has no meaningful effect on performance"
+  },
+  {
+   "old": "Being polite, or being rude, reliably gets better answers.",
+   "now": "The effect of tone is mostly small and changes with the model and the subject.",
+   "models": "GPT-4o mini, Gemini 2.0 Flash, Llama 4 Scout",
+   "url": "https://arxiv.org/abs/2512.12812",
+   "quote": "tone sensitivity is both model-dependent and domain-specific"
+  },
+  {
+   "old": "Write IMPORTANT or use capital letters so the AI does not miss a rule.",
+   "now": "Plain wording is enough, and stress makes the AI overdo it. In Claude Code, a rule that must never bend belongs in a hook or a deny rule.",
+   "models": "Current Claude models",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "quote": "Older models sometimes needed the emphasis"
+  },
+  {
+   "old": "Ask the AI to write out its whole chain of thought in the answer.",
+   "now": "Take it out, because it can lead to a refusal. Ask for a short explanation instead.",
+   "models": "Claude models with safety classifiers, including Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+   "quote": "A prompt that asks the model to write its reasoning in the response"
+  },
+  {
+   "old": "Write \"think hard\" or \"be thorough\" to get deeper thinking.",
+   "now": "The effort setting controls depth, and such words only nudge within it. In Claude Code, \"ultrathink\" still works for one turn.",
+   "models": "Current Claude models in Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "quote": "Effort is the control for that"
+  },
+  {
+   "old": "Always include examples.",
+   "now": "Try without them first, and add a few only when the answer needs a complicated form. Anthropic and Google still recommend examples for their own models.",
+   "models": "OpenAI reasoning models (page written for o-series)",
+   "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+   "quote": "try to write prompts without examples first"
+  },
+  {
+   "old": "More worked examples always help.",
+   "now": "On math and science problems, small open thinking models often did worse with worked examples than when asked directly.",
+   "models": "Qwen3 1.5B to 8B and DeepSeek-R1-Distill 7B and 32B",
+   "url": "https://arxiv.org/abs/2509.23196",
+   "quote": "often perform worse with few-shot CoT than with direct answering"
+  },
+  {
+   "old": "Always tell the AI to be concise.",
+   "now": "Newer models are already brief, so that line can make answers too short.",
+   "models": "GPT-6.2 Astra, GPT-5.6",
+   "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra",
+   "quote": "revisit instructions like “be concise”"
+  },
+  {
+   "old": "Tell the AI \"don't just agree with me\" to get honest pushback.",
+   "now": "Having your statement turned into a question before it is answered worked better than that instruction.",
+   "models": "GPT-4o, GPT-5, Claude Sonnet 4.5",
+   "url": "https://arxiv.org/abs/2602.23971",
+   "quote": "this effect is stronger than a simple baseline prompt"
+  },
+  {
+   "old": "Tell the AI to keep going, loop until done and not be lazy.",
+   "now": "Current models usually finish an agreed task, so give a check to pass instead. If you do see early stops, a finish-the-task line can still help: they come more often at low and medium effort on Fable 5.2, and in long agent prompts at low effort on Haiku 5.5.",
+   "models": "Current Claude models",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "quote": "Current models usually continue through an agreed task without being told"
+  },
+  {
+   "old": "Push the AI hard to be thorough and to use its tools.",
+   "now": "Tone it down, because Claude 4.6 models act on their own more and may overdo it.",
+   "models": "Claude 4.6 models",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "quote": "Claude 4.6 models are more proactive and might overtrigger"
+  },
+  {
+   "old": "Always add \"double-check your answer before finishing\".",
+   "now": "It is still useful with named things to test, but take it out for Opus 5, where it leads to too much checking.",
+   "models": "Claude Opus 5",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "quote": "On Claude Opus 5, remove such instructions"
+  },
+  {
+   "old": "Write the first words of the AI's reply yourself to force a format.",
+   "now": "This no longer works on the last turn. Ask for the format directly or use structured outputs.",
+   "models": "Claude 4.6 and later, Claude Mythos Preview",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "quote": "Prefilled responses on the last assistant turn are no longer supported"
+  },
+  {
+   "old": "Keep adding broad rules about formatting, coding style and page design.",
+   "now": "Try taking them out one at a time, and keep only what you rely on.",
+   "models": "GPT-6.3 Astra",
+   "url": "https://developers.openai.com/api/docs/guides/latest-model",
+   "quote": "Try removing broad instructions about formatting, coding style, and frontend design"
+  },
+  {
+   "old": "Turn up the effort setting first when answers are weak.",
+   "now": "First check the prompt for a missing finish line, order of steps, tool rule or check.",
+   "models": "GPT-5.6",
+   "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md",
+   "quote": "Before increasing reasoning effort, check whether the prompt is missing"
+  },
+  {
+   "old": "For programmers: ask any Codex coding agent for a plan up front and status updates along the way.",
+   "now": "Leave it out for Codex versions before gpt-5.3-codex, because the agent may stop early. From gpt-5.3-codex on it can be asked for, if the API phase field is kept.",
+   "models": "Codex models before gpt-5.3-codex",
+   "url": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide",
+   "quote": "remove all prompting for the model to communicate an upfront plan"
+  },
+  {
+   "old": "Paste the prompt into OpenAI's dashboard prompt optimizer.",
+   "now": "That tool is gone. Keep prompts with your code and test one change at a time.",
+   "models": "All OpenAI API models",
+   "url": "https://developers.openai.com/api/docs/guides/prompt-optimizer",
+   "quote": "The dashboard prompt optimizer shut down on November 30, 2026"
+  },
+  {
+   "old": "For programmers: turn down temperature, top_p or top_k to control the answer.",
+   "now": "Remove these settings. Values in the normal range are ignored, except top_k in the Interactions API, which gives an error, as do values out of range.",
+   "models": "Gemini 3.5 Flash and the later Flash models listed, all Gemini 4 models and future releases",
+   "url": "https://aistudio.google.com/docs/prompting-strategies",
+   "quote": "These models silently ignore in-range"
+  },
+  {
+   "old": "Write image prompts as a list of keywords.",
+   "now": "Describe one full scene in sentences.",
+   "models": "Google Nano Banana",
+   "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+   "quote": "Write a narrative scene, not keywords"
+  },
+  {
+   "old": "Spell out every detail in a video prompt, as with Veo.",
+   "now": "Omni needs less. Say what you want, and add detail only where you want control.",
+   "models": "Gemini Omni",
+   "url": "https://deepmind.google/models/gemini-omni/prompt-guide/",
+   "quote": "you don't have to be as prescriptive with your prompt"
+  },
+  {
+   "old": "For programmers: use Veo 3.1 in the Gemini API for video.",
+   "now": "Those previews were shut down on October 22, 2026. Google points to Gemini Omni Flash, or to the released models on its Cloud platform.",
+   "models": "Veo 3.1 previews in the Gemini API",
+   "url": "https://aistudio.google.com/docs/video",
+   "quote": "migrate"
+  },
+  {
+   "old": "Use <FIRST_FRAME>, <LAST_FRAME>, <IMAGE_REF_N> or [# Sources] tags for Gemini Omni Flash.",
+   "now": "Describe each uploaded image or clip in plain words by its upload order. Keep base clips 3-15s, and two-frame transitions or extensions 3-10s (up to 30s cumulative).",
+   "models": "Gemini Omni 1.2 Flash",
+   "url": "https://aistudio.google.com/docs/omni",
+   "quote": "do not use deprecated <FIRST_FRAME>, <LAST_FRAME>, <IMAGE_REF_N>"
+  },
+  {
+   "old": "Route personal Antigravity tasks to Gemini Argon or Gemini 3.8 Flash.",
+   "now": "Use Gemini Neon, Carbon, Helium or Hydrogen on personal plans. Argon and 3.8 Flash are Enterprise-only and fail without retry on Antigravity CLI 1.6.3+.",
+   "models": "Google Antigravity (App 2.43.1, CLI 1.6.x)",
+   "url": "https://antigravity.google/docs/models",
+   "quote": ""
+  }
+ ],
+ "notReached": [
+  "Anthropic's docs page on its prompt improver (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompt-improver) sends you to the general best practices page, so no current description of that tool was read.",
+  "Anthropic's docs page on prompting tools (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-tools) also sends you to the general best practices page.",
+  "OpenAI's prompt optimizer page (https://developers.openai.com/api/docs/guides/prompt-optimizer) opens, but now says only that the tool was shut down. What it used to check is not known.",
+  "No standalone general Gemini 4 text-prompting guide was published; Gemini 4 rules draw on Google's general guides, the Gemini Carbon guide, and Google Antigravity model routing docs.",
+  "Google's Veo prompt guide was not read, because Gemini Omni 1.2 Flash is the newest video model listed.",
+  "No guide or study was read for image or video AI from anyone but Google."
+ ]
+}

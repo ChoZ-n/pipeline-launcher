@@ -1,0 +1,13 @@
+{
+  "name": "pipeline-launcher",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/icons.mjs",
+    "test": "node tests/quote.test.mjs && node tests/read.test.mjs && node tests/files.test.mjs"
+  },
+  "devDependencies": { "@xterm/addon-fit": "0.11.0", "@xterm/xterm": "6.0.0" }
+}
