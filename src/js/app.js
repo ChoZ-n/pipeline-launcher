@@ -170,11 +170,13 @@ function goPrivate() {
   takeBack();
 }
 function takeBack() {
-  if (S.saved) { S.gone.push(S.saved); S.saved = null; save(); }
-  sweepGone();
+  const had = Boolean(S.saved);
+  if (had) { S.gone.push(S.saved); S.saved = null; save(); }
+  sweepGone(had);
 }
-function sweepGone() {
-  dropGone().catch((e) => says(`The copy you saved for other devices is still there, and Pipeline will try again: ${e.message}`));
+// had: he did save a copy. Otherwise a name is only there to be sure, and there is nothing to tell him.
+function sweepGone(had) {
+  dropGone().catch((e) => !had ? console.warn("Saved copies were not looked at:", e.message) : says(`The copy you saved for other devices is still there, and Pipeline will try again: ${e.message}`));
 }
 const mine = () => Object.fromEntries(S.mine.filter((id) => S.answers[id] !== undefined).map((id) => [id, S.answers[id]]));
 function goBack() {
@@ -768,7 +770,7 @@ async function saveDraft() {
   const s = S, c = context();
   try {
     await pushCloud({ slug: c.slug, name: c.name, kind: c.kind.id, goal: c.plan.goal, status: "draft", updated: c.stamp, ask: "", phases: keptPlan().phases.map((p) => ({ title: p.title, status: "todo", done: 0, total: p.tasks.length })), draft: JSON.stringify({ words: S.words, read: S.read, mine: S.mine, answers: S.answers, plan: S.plan, name: S.name, bucket: S.bucket, placed: S.placed }) });
-    if (s.answers.private) { S.gone.push(c.slug); save(); sweepGone(); return; } // he said so while it was being saved
+    if (s.answers.private) { S.gone.push(c.slug); save(); sweepGone(true); return; } // he said so while it was being saved
     S.gone = S.gone.filter((x) => x !== c.slug);
     if (S === s) {
       if (S.saved && S.saved !== c.slug) takeBack(); // renamed since: the old copy goes
@@ -817,7 +819,7 @@ async function goBuild() {
       else if (S.saved) { S.gone.push(S.saved); S.saved = null; }
     }
     save();
-    if (cloud.db) sweepGone();
+    if (cloud.db) sweepGone(true);
     if (S !== s || S.screen !== "make") {
       if (S.screen === "shelf") goShelf(); // now it is on the list
       says(`${ctx.name.replaceAll("-", " ")} is made. Open it under My pipelines to start Claude.`);

@@ -1,6 +1,7 @@
 // Your own Claude Code skills, commands or repos that Pipeline may hand work to. Empty at first: it works without any.
 // Add one per line, then run `npm run build` and `npm test` (the test checks that each `at` is still on this PC).
 //   id     a short name in lower case
+//   name   how it is called on the plan
 //   does   what it makes, in one plain line. Claude reads this to choose.
 //   kinds  the types of project it fits, from src/js/kinds.js
 //   run    what Claude has to call or follow
