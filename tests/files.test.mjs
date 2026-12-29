@@ -77,8 +77,10 @@ for (const kind of m.KINDS) {
     check(`${label} the list he agreed to is in every place`, ctx.musts.every((x, i) => start.includes(`- m${i + 1} ${x}`) && text("docs/PROJECT.md").includes(`- ${x}`) && plan.musts[i].text === x && plan.musts[i].status === "todo") && plan.bring.length === needs.bring.length);
     check(`${label} a product that runs must get a test`, text(`.claude/skills/${slug}/SKILL.md`).includes("NOT WRITTEN YET") === Boolean(kind.runs) && ctx.musts.some((x) => /^One command tests it/.test(x)) === Boolean(kind.runs));
     const asks = JSON.parse(text(".claude/settings.json")).permissions.ask;
-    check(`${label} Claude Code asks before going online`, ["git push", "npm publish", "gh repo create", "vercel deploy", "npx netlify deploy"].every((c) => ["Bash", "PowerShell"].every((t) => asks.includes(`${t}(${c} *)`))) && new Set(asks).size === asks.length && asks.every((x) => /^(Bash|PowerShell)\([a-z][a-z -]*( \*)?\)$/.test(x)), asks.join(", "));
-    check(`${label} a skipped answer leaves no empty line`, !all.includes("****"), (/.*\*{4}.*/.exec(all) ?? [""])[0]);
+    check(`${label} Claude Code asks before going online`, ["git push *", "npm publish *", "gh repo create *", "vercel", "npx * deploy *"].every((c) => ["Bash", "PowerShell"].every((t) => asks.includes(`${t}(${c})`))) && new Set(asks).size === asks.length && asks.every((x) => /^(Bash|PowerShell)\([a-z][a-z *-]*\)$/.test(x)), asks.join(", "));
+    const typedIn = ctx.questions.filter((q) => q.type === "text" && q.id !== "idea").map((q) => q.id);
+    const skipped = m.projectFiles({ ...ctx, answers: { ...a, ...Object.fromEntries(typedIn.map((id) => [id, ""])) } }).map((f) => f.text).join("\n");
+    check(`${label} a skipped answer leaves no empty line`, (!yes || typedIn.length > 0) && !/^- .*\*{4}$/m.test(skipped), (/^- .*\*{4}$/m.exec(skipped) ?? [`${typedIn.length} to skip`])[0]);
     const safe = ctx.plan.phases.findIndex((p) => p.title === "Check what it can reach");
     check(`${label} security check`, kind.id === "automation" ? safe === ctx.plan.phases.length - 2 : safe < 0, `at ${safe}`);
     const ui = ctx.plan.phases.findIndex((p) => p.step === m.UI_STEP), later = ctx.plan.phases.findIndex((p) => /^(Set the look|Design the screens?|Build)/.test(p.title));

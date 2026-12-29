@@ -813,13 +813,14 @@ async function goBuild() {
     const check = await checkLayout(ctx.dir);
     if (check.ran) line(check.pass ? "Layout check passed" : `Layout check: ${check.text.split("\n").length} things for Claude to fix`, check.pass ? "new" : "wrong");
     if (hidden && !S.gone.includes(ctx.slug)) S.gone.push(ctx.slug); // a copy saved on another device under this name
+    const had = S === s && Boolean(S.saved);
     if (S === s) {
       S.project = { dir: ctx.dir, name: ctx.name, slug: ctx.slug, session: ctx.session, model: ctx.run.model, effort: ctx.run.effort, fresh, place: "here", private: hidden };
       if (S.saved === ctx.slug && !hidden) S.saved = null; // its live progress is written over the plan
       else if (S.saved) { S.gone.push(S.saved); S.saved = null; }
     }
     save();
-    if (cloud.db) sweepGone(true);
+    if (cloud.db) sweepGone(had);
     if (S !== s || S.screen !== "make") {
       if (S.screen === "shelf") goShelf(); // now it is on the list
       says(`${ctx.name.replaceAll("-", " ")} is made. Open it under My pipelines to start Claude.`);

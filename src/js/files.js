@@ -14,12 +14,12 @@ const ASK_FIRST = [
 
 // The usual commands that put something online. In a new project Claude Code itself stops at these and asks, also in
 // auto mode. Another spelling can get past them, so the words above still count.
-const SITE_UP = ["vercel", "vercel deploy *", "vercel --prod *", "netlify deploy *", "wrangler deploy *", "wrangler pages deploy *", "firebase deploy *", "surge *"];
 const GOES_ONLINE = [
   "git push *",
   "gh repo create *", "gh repo edit *", "gh release create *", "gh gist create *", "gh pr create *", "gh pr merge *", "gh workflow run *",
   "npm publish *", "pnpm publish *", "yarn publish *", "cargo publish *", "twine upload *", "docker push *",
-  ...SITE_UP, ...SITE_UP.map((c) => `npx ${c}`),
+  "vercel", "vercel -*", "vercel deploy *", "netlify deploy *", "wrangler deploy *", "wrangler pages deploy *", "firebase deploy *", "surge *",
+  "npx *vercel*", "npx *surge*", "npx *gh-pages*", "npx * deploy", "npx * deploy *", "npm run deploy*",
 ];
 
 const withArticle = (s) => `${/^([aio]|e(?!u)|u(?!n?i|x|s|k|t|ro))/i.test(s) ? "an" : "a"} ${s}`;
